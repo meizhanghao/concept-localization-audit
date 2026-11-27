@@ -80,74 +80,84 @@ def save(fig, out_dir, preview_dir, name):
     plt.close(fig)
 
 
-def draw_framework(rgb, case, cells, framework, out_dir, preview_dir):
-    """Illustrate the audit using a CUB query and its cohort's recorded results."""
+def draw_framework(rgb, case, out_dir, preview_dir):
+    """Show the workflow and the four recorded hits for the same CUB query."""
     import matplotlib.pyplot as plt
-    from matplotlib.patches import FancyArrowPatch
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
-    fig = plt.figure(figsize=(4.8, 3.65))
-    panel(fig, .018, .985, "(a) Fix one scoring window")
+    fig = plt.figure(figsize=(4.8, 3.48))
     window = case["cub__window"]
-    tiles = (
-        (.042, rgb[0], "Recipient window"),
-        (.237, rgb[1], "Donor image"),
-        (.467, rgb[0], "Donor map on recipient"),
-    )
-    axes = [fig.add_axes((x, .752, .154, .203)) for x, _, _ in tiles]
-    for ax, (_, image, title) in zip(axes, tiles):
-        photo(ax, image, "")
-        ax.text(.5, -.058, title, ha="center", va="top", transform=ax.transAxes)
-    outline(axes[0], window)
-    heatmap(axes[2], case["cub__maps"][1])
-    outline(axes[2], window)
-    peak = case["cub__peaks_xy"][1]
-    hit = bool(window[peak[1], peak[0]])
-    mark(axes[2], peak, "x" if hit else "o", "white")
-    fig.add_artist(FancyArrowPatch((.400, .851), (.455, .851), transform=fig.transFigure,
-                                   arrowstyle="-|>", mutation_scale=7, color=GUIDE, linewidth=.8))
-    fig.text(.711, .883, "Fixed concept", weight="bold", fontsize=8)
-    fig.text(.711, .839, "Solid breast pattern", fontsize=7.6)
-    fig.text(.711, .786, f"Donor peak {'hits' if hit else 'misses'} ({int(hit)})", fontsize=7.6)
 
-    panel(fig, .018, .677, "(b) Compare image and head controls")
-    matrix = fig.add_axes((.035, .349, .93, .257))
-    matrix.set(xlim=(0, 1), ylim=(0, 1))
-    matrix.set_axis_off()
-    centers = (.36, .60, .85)
-    for xc, label in zip(centers, ("Own image", "Donor image", "Own − donor")):
-        matrix.text(xc, .94, label, ha="center", va="center", fontsize=7.4, weight="bold")
-    gains = {}
-    for j, (head, label, color, fill) in enumerate(
-        (("trained", "Trained", BLUE, "#edf4f9"), ("reference", "Randomized", RUST, "#fbf1ed"))
-    ):
-        y = .62 - j * .37
-        matrix.axhspan(y - .108, y + .108, color=fill, linewidth=0)
-        matrix.text(.025, y, label, ha="left", va="center", fontsize=7.6,
-                    weight="bold", color=color)
-        own, donor = cells[f"{head}_own"], cells[f"{head}_donor"]
-        gains[head] = own - donor
-        for xc, value in zip(centers, (own, donor, gains[head])):
-            matrix.text(xc, y, f"{value:.5f}", ha="center", va="center", color=color,
-                        fontsize=8.3)
-    delta = gains["trained"] - gains["reference"]
-    fig.text(.835, .334, rf"$\Delta G={delta:.5f}$", ha="center", va="center",
-             fontsize=8.8, weight="bold")
+    def box(x, y, w, h, label, fill="#f3f5f7", color=INK):
+        rounded = FancyBboxPatch((x, y), w, h, boxstyle="round,pad=.005,rounding_size=.012",
+                                 transform=fig.transFigure, facecolor=fill, edgecolor=RULE,
+                                 linewidth=.7)
+        fig.add_artist(rounded)
+        fig.text(x + w / 2, y + h / 2, label, ha="center", va="center", color=color)
 
-    panel(fig, .018, .262, "(c) Vary the donor policy")
-    ax = fig.add_axes((.128, .126, .82, .071))
-    ax.axvline(0, color=GUIDE, linestyle=(0, (3, 2)), linewidth=.75)
-    d0 = framework["uniform_excess"]
-    lo, hi = framework["attainable_range"]
-    plot_range(ax, {"range": [lo, hi]}, .53, d0, INK)
-    for val in (lo, hi):
-        ax.annotate(f"{val:+.3f}".replace("-", "−"), (val, .53), (0, 6), ha="center",
-                    textcoords="offset points", fontsize=7.3)
-    ax.set(xlim=(-.74, .64), ylim=(0, 1.35), yticks=[])
-    ax.set_xticks([-.6, -.3, 0, .3, .6])
-    clean_axis(ax)
-    ax.spines["left"].set_visible(False)
-    fig.text(.54, .038, rf"Uniform pairing (diamond): $d_0={d0:.4f}$",
-             ha="center", color=INK, fontsize=7.3)
+    def connect(x0, y0, x1, y1, arrow=False):
+        if arrow:
+            fig.add_artist(FancyArrowPatch((x0, y0), (x1, y1), transform=fig.transFigure,
+                                          arrowstyle="-|>", mutation_scale=6, linewidth=.8,
+                                          color=GUIDE, shrinkA=0, shrinkB=0))
+        else:
+            fig.add_artist(Line2D((x0, x1), (y0, y1), transform=fig.transFigure,
+                                  color=GUIDE, linewidth=.8))
+
+    panel(fig, .02, .987, "(a) Generate concept maps")
+    for index, (x, title) in enumerate(((.029, "Recipient"), (.166, "Donor"))):
+        ax = fig.add_axes((x, .760, .115, .168))
+        photo(ax, rgb[index], "")
+        if index == 0:
+            outline(ax, window)
+        fig.text(x + .0575, .729, title, ha="center")
+
+    box(.318, .798, .158, .092, "Frozen\nbackbone")
+    box(.561, .859, .189, .073, "Trained head", "#edf4f9", BLUE)
+    box(.561, .754, .189, .073, "Random heads", "#fbf1ed", RUST)
+    box(.834, .798, .140, .092, "Same map\noperator")
+    connect(.293, .844, .309, .844, arrow=True)
+    connect(.481, .844, .522, .844)
+    connect(.522, .7905, .522, .8955)
+    for y in (.8955, .7905):
+        connect(.522, y, .552, y, arrow=True)
+        connect(.758, y, .791, y)
+    connect(.791, .7905, .791, .8955)
+    connect(.791, .844, .826, .844, arrow=True)
+
+    panel(fig, .02, .693, "(b) Score all four maps in the recipient window")
+    col_centers = (.314, .518)
+    for x, text in zip(col_centers, ("Own map", "Donor map")):
+        fig.text(x, .626, text, weight="bold", ha="center")
+    fig.text(.666, .626, "Mean gain", weight="bold", ha="center")
+    for row, (y, label, color) in enumerate(((.434, "Trained", BLUE), (.234, "Random", RUST))):
+        fig.text(.211, y + .081, label, ha="right", va="center", weight="bold", color=color)
+        for col, x in enumerate(col_centers):
+            index = 2 * row + col
+            ax = fig.add_axes((x - .058, y, .116, .162))
+            photo(ax, rgb[0], "")
+            heatmap(ax, case["cub__maps"][index])
+            outline(ax, window)
+            peak = case["cub__peaks_xy"][index]
+            hit = bool(window[peak[1], peak[0]])
+            mark(ax, peak, "x" if hit else "o", "white", size=4.4)
+            ax.text(.95, .045, str(int(hit)), transform=ax.transAxes, ha="right", va="bottom",
+                    weight="bold", fontsize=7.5, color=INK,
+                    bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.1})
+
+    fig.text(.643, .515, r"$G$", ha="center", va="center", fontsize=8.8, color=BLUE)
+    fig.text(.643, .315, r"$G_{\rm rand}$", ha="center", va="center", fontsize=8.8, color=RUST)
+    connect(.687, .315, .687, .515)
+    connect(.687, .415, .734, .415, arrow=True)
+    box(.748, .361, .226, .109, "Crossed excess\n" + r"$\Delta G=G-G_{\rm rand}$")
+
+    panel(fig, .02, .191, "(c) Vary the donor pairing")
+    box(.029, .043, .227, .078, "Eligible donors")
+    box(.352, .043, .296, .078, "Annotation constraint")
+    box(.747, .043, .227, .078, r"Bounds $[L,U]$")
+    connect(.264, .082, .342, .082, arrow=True)
+    connect(.657, .082, .737, .082, arrow=True)
     save(fig, out_dir, preview_dir, "fig_framework")
 
 
@@ -344,12 +354,7 @@ def main():
                    geometry_case["hits"], original[f"{key}__window"])
     check_hits(extra["copresent_maps"], np.array(case["peaks_xy"]), case["hits"],
                cub_window(extra["copresent_annotation_xy"]))
-    framework_source = args.audit_root / "docs/cub_robustness_results.json"
-    framework = provenance["framework"]
-    if sha256(framework_source) != framework["four_cell_source_sha256"]:
-        raise ValueError("Frozen cohort cell values do not match the figure manifest")
-    cells = read_json(framework_source)["primary_cells"]
-    draw_framework(images[0], original, cells, framework, args.out_dir, args.preview_dir)
+    draw_framework(images[0], original, args.out_dir, args.preview_dir)
     draw_geometry(images, original, extra, args.out_dir, args.preview_dir)
     draw_concept(images[2][0], case, extra, numeric["donor_bridge"], args.out_dir, args.preview_dir)
     draw_ranges(numeric["donor_calibration"], args.out_dir, args.preview_dir)

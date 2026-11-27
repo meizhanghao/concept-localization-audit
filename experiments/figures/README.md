@@ -57,7 +57,7 @@ Pass `--preview-dir results/manuscript_figures/previews` to export PNG previews.
 
 | Output | Inputs |
 | --- | --- |
-| `fig_framework.pdf` | A donor-map transfer and the frozen CUB cohort's four hit rates and attribute-calibrated donor range. The fixed-schedule excess and the uniform-policy baseline are computed separately. |
+| `fig_framework.pdf` | The audit workflow and the four cached maps and hits for the same CUB query. The pairing-bound boxes summarize the procedure. |
 | `geometry_scoring_examples.pdf` | The two recipients from the four-cell figure, each with its cached annotation, scoring window and trained/random own-image peaks |
 | `concept_eligibility_examples.pdf` | CUB image 28, its two projected Loc-CBM bill-attribute maps and the existing fixed-recipient donor-eligibility comparison |
 | `donor_calibration_ranges.pdf` | The four attainable ranges from the common-support calibration analysis on 6,522 queries |

@@ -239,12 +239,18 @@ def render_distributions(results, details, output):
         writer.writerows(csv_rows)
 
 
-def render_supplement(details, influence, output):
-    """Render the analytical example and two influence checks."""
+def render_diagnostics(details, influence, output, *, include_species):
+    """Render the counterexample, attribute influence and optional species panel."""
     plt.rcParams.update({**PAPER_FONT, "font.size": 7.3})
     ink, muted, gold = "#182939", "#546375", "#dc911e"
-    figure = plt.figure(figsize=(4.8, 4.35))
-    figure.text(.025, .976, "(a) Same four scores, different policy ranges",
+    bottom = 0 if include_species else .255
+    height = 1 - bottom
+    figure = plt.figure(figsize=(4.8, 4.35 * height))
+
+    def y_at(y):
+        return (y - bottom) / height
+
+    figure.text(.025, y_at(.976), "(a) Same four scores, different policy ranges",
                 color=ink, fontsize=8.5, weight="bold")
     example = details["counterexample"]
     row = np.arange(6)
@@ -252,7 +258,7 @@ def render_supplement(details, influence, output):
     matrices = (example["trained_hits"]["stable"], example["trained_hits"]["sensitive"], example["anchor"])
     titles = ("Fixed range [2/3, 2/3]", "Variable range [0, 1]", "Shared annotation hits")
     for index, (matrix, label) in enumerate(zip(matrices, titles)):
-        axis = figure.add_axes((.071 + index * .313, .704, .235, .231))
+        axis = figure.add_axes((.071 + index * .313, y_at(.704), .235, .231 / height))
         display = np.array(matrix, dtype=float)
         display[row, row] = np.nan
         axis.imshow(display, vmin=0, vmax=1, cmap=cmap.with_extremes(bad="#d9dee3"),
@@ -271,14 +277,14 @@ def render_supplement(details, influence, output):
             lower, upper = example["sensitive_lower_then_upper_donors"]
             axis.scatter(lower, row, marker="o", s=36, facecolors="none", edgecolors=gold, linewidth=1.15)
             axis.scatter(upper, row, marker="x", s=24, c="#ad3b27", linewidth=1.0)
-    figure.text(.5, .621, r"Baseline $(S,G,G_{\rm rand},\Delta G)=(1,2/3,0,2/3)$ in both cases",
+    figure.text(.5, y_at(.621), r"Baseline $(S,G,G_{\rm rand},\Delta G)=(1,2/3,0,2/3)$ in both cases",
                 color=muted, ha="center")
 
     contributions = sorted(influence["rows"], key=lambda row: row["share_of_total_drop"], reverse=True)
-    figure.text(.025, .565, "(b) CUB influence across 40 attributes",
+    figure.text(.025, y_at(.565), "(b) CUB influence across 40 attributes",
                 color=ink, fontsize=8.5, weight="bold")
-    left = figure.add_axes((.127, .320, .312, .203))
-    right = figure.add_axes((.617, .320, .312, .203))
+    left = figure.add_axes((.127, y_at(.320), .312, .203 / height))
+    right = figure.add_axes((.617, y_at(.320), .312, .203 / height))
     rank = np.arange(1, len(contributions)+1)
     color = CASES[1][3]
     left.bar(rank, [r["share_of_total_drop"] for r in contributions], color=color, width=.79, alpha=.83)
@@ -295,6 +301,11 @@ def render_supplement(details, influence, output):
     right.yaxis.set_major_formatter(PercentFormatter(1, decimals=1))
     clean_axes(left)
     clean_axes(right)
+    if not include_species:
+        figure.savefig(output / "donor_policy_details.pdf", metadata=PDF_METADATA)
+        plt.close(figure)
+        return
+
     species = details["species"]["same_support"]
     figure.text(.025, .227, "(c) Same-species restriction on identical CUB queries",
                 color=ink, fontsize=8.5, weight="bold")
@@ -335,9 +346,10 @@ def main():
     influence = json.loads((args.results_dir / "attribute_influence.json").read_text(encoding="utf-8"))
     if args.paper:
         render_paper(results, details, influence, output)
+        render_diagnostics(details, influence, output, include_species=False)
     if args.supplement:
         render_distributions(results, details, output)
-        render_supplement(details, influence, output)
+        render_diagnostics(details, influence, output, include_species=True)
     if not (args.paper or args.supplement):
         render_chinese(results, details, output)
 

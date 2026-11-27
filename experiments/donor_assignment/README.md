@@ -86,12 +86,13 @@ python -m pip install matplotlib==3.10.9
 python -B -m experiments.donor_assignment.plot_donor_sensitivity --paper --supplement
 ```
 
-Figure 4 compares the observed schedule ranges with the calibrated attainable
-ranges. Supplemental Fig. S1 (`donor_schedule_distribution.pdf`) plots the two
-empirical cumulative distributions. `donor_schedule_scores.csv` exports the
-scores with their schedule indices. `donor_diagnostics_supplement.pdf` shows the
-six-query counterexample, the attribute omission results and the species
-ranges. Figure 4's CUB cap spans the single-attribute omissions.
+`donor_sensitivity_paper.pdf` compares the observed schedule ranges with the
+calibrated attainable ranges. Its CUB cap spans the single-attribute omissions.
+`donor_schedule_distribution.pdf` plots the empirical cumulative distributions.
+The CSV exports the scores with their schedule indices.
+`donor_policy_details.pdf` shows the six-query counterexample and the attribute
+omission results. `donor_diagnostics_supplement.pdf` also shows the species
+ranges.
 
 The solver certifies each endpoint with a feasible mixture of at most
 two permutations per stratum and a supporting line for their annotation

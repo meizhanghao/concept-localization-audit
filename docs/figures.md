@@ -5,7 +5,7 @@ and model maps are not produced by a generative image model.
 
 | Figure | Rendering | Evidence and scope |
 | --- | --- | --- |
-| Audit overview | Pillow and Matplotlib | Shows one CUB donor-map transfer alongside cohort-level four-cell scores and the attainable donor range. |
+| Audit overview | Pillow and Matplotlib | Combines the audit workflow with the four recorded maps and hits for one CUB query. |
 | Scoring geometry | Pillow and Matplotlib | Shows the annotations, acceptance regions and scored peaks for the CUB and FunnyBirds examples. |
 | Diagnostic plots | Matplotlib | Plots spatial agreement, image-pairing gains and conditional reference intervals from archived audit results. |
 | Four-cell examples | Pillow and Matplotlib, with cached PyTorch maps | Shows own/donor × trained/random hits for one CUB query and one FunnyBirds query. |
