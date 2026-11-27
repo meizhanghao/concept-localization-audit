@@ -84,7 +84,8 @@ def draw_framework(rgb, case, out_dir, preview_dir):
     """Show the workflow and the four recorded hits for the same CUB query."""
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
-    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, PathPatch
+    from matplotlib.path import Path as MplPath
 
     fig = plt.figure(figsize=(4.8, 3.48))
     window = case["cub__window"]
@@ -130,7 +131,7 @@ def draw_framework(rgb, case, out_dir, preview_dir):
     col_centers = (.314, .518)
     for x, text in zip(col_centers, ("Own map", "Donor map")):
         fig.text(x, .626, text, weight="bold", ha="center")
-    fig.text(.666, .626, "Mean gain", weight="bold", ha="center")
+    fig.text(.643, .626, "Mean gain", weight="bold", ha="center")
     for row, (y, label, color) in enumerate(((.434, "Trained", BLUE), (.234, "Random", RUST))):
         fig.text(.211, y + .081, label, ha="right", va="center", weight="bold", color=color)
         for col, x in enumerate(col_centers):
@@ -148,8 +149,18 @@ def draw_framework(rgb, case, out_dir, preview_dir):
 
     fig.text(.643, .515, r"$G$", ha="center", va="center", fontsize=8.8, color=BLUE)
     fig.text(.643, .315, r"$G_{\rm rand}$", ha="center", va="center", fontsize=8.8, color=RUST)
-    connect(.687, .315, .687, .515)
-    connect(.687, .415, .734, .415, arrow=True)
+    # A right brace spans both gain labels and points from its cusp to the contrast.
+    gain_brace = MplPath(
+        [(.680, .543),
+         (.702, .543), (.699, .509), (.699, .478),
+         (.699, .444), (.699, .424), (.715, .415),
+         (.699, .406), (.699, .386), (.699, .352),
+         (.699, .321), (.702, .287), (.680, .287)],
+        [MplPath.MOVETO] + [MplPath.CURVE4] * 12,
+    )
+    fig.add_artist(PathPatch(gain_brace, transform=fig.transFigure, facecolor="none",
+                             edgecolor=GUIDE, linewidth=.95, capstyle="round"))
+    connect(.715, .415, .738, .415, arrow=True)
     box(.748, .361, .226, .109, "Crossed excess\n" + r"$\Delta G=G-G_{\rm rand}$")
 
     panel(fig, .02, .191, "(c) Vary the donor pairing")
