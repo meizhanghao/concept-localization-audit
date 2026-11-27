@@ -87,15 +87,16 @@ def draw_framework(rgb, case, out_dir, preview_dir):
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, PathPatch
     from matplotlib.path import Path as MplPath
 
-    fig = plt.figure(figsize=(4.8, 3.48))
+    fig = plt.figure(figsize=(4.8, 2.70))
     window = case["cub__window"]
 
-    def box(x, y, w, h, label, fill="#f3f5f7", color=INK):
+    def box(x, y, w, h, label, fill="#f3f5f7", color=INK, rotation=0):
         rounded = FancyBboxPatch((x, y), w, h, boxstyle="round,pad=.005,rounding_size=.012",
                                  transform=fig.transFigure, facecolor=fill, edgecolor=RULE,
                                  linewidth=.7)
         fig.add_artist(rounded)
-        fig.text(x + w / 2, y + h / 2, label, ha="center", va="center", color=color)
+        fig.text(x + w / 2, y + h / 2, label, ha="center", va="center",
+                 color=color, rotation=rotation)
 
     def connect(x0, y0, x1, y1, arrow=False):
         if arrow:
@@ -108,35 +109,40 @@ def draw_framework(rgb, case, out_dir, preview_dir):
 
     panel(fig, .02, .987, "(a) Generate concept maps")
     for index, (x, title) in enumerate(((.029, "Recipient"), (.166, "Donor"))):
-        ax = fig.add_axes((x, .760, .115, .168))
+        ax = fig.add_axes((x, .713, .116, .209))
         photo(ax, rgb[index], "")
         if index == 0:
             outline(ax, window)
-        fig.text(x + .0575, .729, title, ha="center")
+        fig.text(x + .058, .674, title, ha="center")
 
-    box(.318, .798, .158, .092, "Frozen\nbackbone")
-    box(.561, .859, .189, .073, "Trained head", "#edf4f9", BLUE)
-    box(.561, .754, .189, .073, "Random heads", "#fbf1ed", RUST)
-    box(.834, .798, .140, .092, "Same map\noperator")
-    connect(.293, .844, .309, .844, arrow=True)
-    connect(.481, .844, .522, .844)
-    connect(.522, .7905, .522, .8955)
-    for y in (.8955, .7905):
+    box(.318, .764, .158, .115, "Frozen\nbackbone")
+    box(.561, .845, .189, .091, "Trained head", "#edf4f9", BLUE)
+    box(.561, .707, .189, .091, "Random heads", "#fbf1ed", RUST)
+    box(.834, .764, .140, .115, "Same map\noperator")
+    connect(.293, .8215, .309, .8215, arrow=True)
+    connect(.481, .8215, .522, .8215)
+    connect(.522, .7525, .522, .8905)
+    for y in (.8905, .7525):
         connect(.522, y, .552, y, arrow=True)
         connect(.758, y, .791, y)
-    connect(.791, .7905, .791, .8955)
-    connect(.791, .844, .826, .844, arrow=True)
+    connect(.791, .7525, .791, .8905)
+    connect(.791, .8215, .826, .8215, arrow=True)
 
-    panel(fig, .02, .693, "(b) Score all four maps in the recipient window")
-    col_centers = (.314, .518)
+    panel(fig, .02, .616, "(b) Score all four maps in the recipient window")
+    col_centers = (.197, .349)
     for x, text in zip(col_centers, ("Own map", "Donor map")):
-        fig.text(x, .626, text, weight="bold", ha="center")
-    fig.text(.643, .626, "Mean gain", weight="bold", ha="center")
-    for row, (y, label, color) in enumerate(((.434, "Trained", BLUE), (.234, "Random", RUST))):
-        fig.text(.211, y + .081, label, ha="right", va="center", weight="bold", color=color)
+        fig.text(x, .537, text, weight="bold", ha="center")
+    fig.text(.474, .537, "Mean gain", weight="bold", ha="center")
+    for row, (y, label, color, gain) in enumerate((
+        (.296, "Trained", BLUE, r"$G$"),
+        (.040, "Random", RUST, r"$G_{\rm rand}$"),
+    )):
+        center = y + .105
+        fig.text(.107, center, label, ha="right", va="center", weight="bold", color=color)
+        fig.text(.474, center, gain, ha="center", va="center", fontsize=8.8, color=color)
         for col, x in enumerate(col_centers):
             index = 2 * row + col
-            ax = fig.add_axes((x - .058, y, .116, .162))
+            ax = fig.add_axes((x - .058, y, .116, .210))
             photo(ax, rgb[0], "")
             heatmap(ax, case["cub__maps"][index])
             outline(ax, window)
@@ -147,28 +153,27 @@ def draw_framework(rgb, case, out_dir, preview_dir):
                     weight="bold", fontsize=7.5, color=INK,
                     bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.1})
 
-    fig.text(.643, .515, r"$G$", ha="center", va="center", fontsize=8.8, color=BLUE)
-    fig.text(.643, .315, r"$G_{\rm rand}$", ha="center", va="center", fontsize=8.8, color=RUST)
     # A right brace spans both gain labels and points from its cusp to the contrast.
     gain_brace = MplPath(
-        [(.680, .543),
-         (.702, .543), (.699, .509), (.699, .478),
-         (.699, .444), (.699, .424), (.715, .415),
-         (.699, .406), (.699, .386), (.699, .352),
-         (.699, .321), (.702, .287), (.680, .287)],
+        [(.505, .439),
+         (.525, .439), (.523, .397), (.523, .357),
+         (.523, .313), (.523, .287), (.540, .273),
+         (.523, .259), (.523, .233), (.523, .189),
+         (.523, .149), (.525, .107), (.505, .107)],
         [MplPath.MOVETO] + [MplPath.CURVE4] * 12,
     )
     fig.add_artist(PathPatch(gain_brace, transform=fig.transFigure, facecolor="none",
                              edgecolor=GUIDE, linewidth=.95, capstyle="round"))
-    connect(.715, .415, .738, .415, arrow=True)
-    box(.748, .361, .226, .109, "Crossed excess\n" + r"$\Delta G=G-G_{\rm rand}$")
+    connect(.540, .273, .559, .273, arrow=True)
+    box(.568, .072, .079, .402, "Crossed excess\n" + r"$\Delta G=G-G_{\rm rand}$",
+        rotation=90)
 
-    panel(fig, .02, .191, "(c) Vary the donor pairing")
-    box(.029, .043, .227, .078, "Eligible donors")
-    box(.352, .043, .296, .078, "Annotation constraint")
-    box(.747, .043, .227, .078, r"Bounds $[L,U]$")
-    connect(.264, .082, .342, .082, arrow=True)
-    connect(.657, .082, .737, .082, arrow=True)
+    panel(fig, .704, .616, "(c) Vary the donor pairing")
+    box(.712, .404, .258, .093, "Eligible donors")
+    box(.712, .227, .258, .093, "Annotation constraint")
+    box(.712, .050, .258, .093, r"Bounds $[L,U]$")
+    connect(.841, .397, .841, .328, arrow=True)
+    connect(.841, .220, .841, .151, arrow=True)
     save(fig, out_dir, preview_dir, "fig_framework")
 
 
@@ -198,13 +203,17 @@ def draw_geometry(images, original, extra, out_dir, preview_dir):
             hit = window[peak[1], peak[0]]
             mark(axes[row, 2], peak, "x" if hit else "o", color)
     styles = [
-        Line2D([], [], color=GOLD, linewidth=1.2, label="Annotation"),
-        Line2D([], [], color=CYAN, linewidth=1.2, label="Acceptance boundary"),
+        Line2D([], [], marker="+", color=GOLD, linestyle="none", markeredgewidth=1.3,
+               label="CUB keypoint"),
+        Line2D([], [], color=GOLD, linewidth=1.2, label="FunnyBirds part mask"),
+        Line2D([], [], color=CYAN, linewidth=1.2, label="Window boundary"),
         Line2D([], [], marker="x", color=INK, linestyle="none", label="Hit (1)"),
         Line2D([], [], marker="o", markerfacecolor="none", color=INK,
                linestyle="none", label="Miss (0)"),
     ]
-    fig.legend(handles=styles, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(.5, .01))
+    fig.legend(handles=styles, loc="lower center", ncol=5, frameon=False,
+               handlelength=1.3, handletextpad=.55, columnspacing=1.25,
+               bbox_to_anchor=(.5, .01))
     save(fig, out_dir, preview_dir, "geometry_scoring_examples")
 
 

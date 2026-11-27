@@ -5,7 +5,7 @@
     "README.md": "09315f88251116fd306e90b052ced55e6b3b889b418f095345902ca5c8477115",
     "render.py": "ad2e5ac0c3bf5975d011f57720678521babebdb253626125de408493a65cbf2a",
     "source/upgrade_examples.py": "314d7fcd782e63d7149de990b46bfe939f159c1663f80dda2649caa2d2dba9bc",
-    "render_extended.py": "284210f06ca494a881ecf6ea4d50fa434939f8d9421c63a939bfc99c841742d5",
+    "render_extended.py": "f44ccdb2d00236d96d88c21b575bb12975ada52de70cbe2ef19c019b0490143f",
     "data/extended_examples.npz": "76b9cc18069ea41eb7289e3699a9e712390ca5f0e220516473699053d4c06874",
     "data/extended_provenance.json": "31532fdb4c8257c69bcc356f2d96092fb2b82eb2935844dbefcef804814db53e",
     "source/prepare_extended_figures.py": "9aa28fd14da84ebab90cc7e87276837e6ed4513f0f6b2438e5eb66df2877960c"
