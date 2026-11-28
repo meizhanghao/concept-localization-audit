@@ -2,13 +2,15 @@
   "files": {
     "data/maps.npz": "5d81e98e3e572c9c4fd5405e69673557415a7af7ff23becf4ce7b708afb5333c",
     "data/provenance.json": "e2961034f211bc94b107fed5f2667e27c4b52f69a5f33047fee430b4c76ac455",
-    "README.md": "09315f88251116fd306e90b052ced55e6b3b889b418f095345902ca5c8477115",
+    "README.md": "b0eec558390e774ec93e93be5f825a5c742236d8633417e9c9525db45b2c451e",
     "render.py": "ad2e5ac0c3bf5975d011f57720678521babebdb253626125de408493a65cbf2a",
     "source/upgrade_examples.py": "314d7fcd782e63d7149de990b46bfe939f159c1663f80dda2649caa2d2dba9bc",
-    "render_extended.py": "f44ccdb2d00236d96d88c21b575bb12975ada52de70cbe2ef19c019b0490143f",
+    "render_extended.py": "9fd747928fbd1173aac56be91187c118fc9a226852d6adc9b51cee849abeafd9",
     "data/extended_examples.npz": "76b9cc18069ea41eb7289e3699a9e712390ca5f0e220516473699053d4c06874",
     "data/extended_provenance.json": "31532fdb4c8257c69bcc356f2d96092fb2b82eb2935844dbefcef804814db53e",
+    "render_crossed_example.py": "80631b9992f64696aad0b94ce4206b3164278cec4aebfab01f8228a3fb4373ac",
+    "data/crossed_example.json": "d8b3f3df6e1e177c6c48bf8a26a0d9cfce2b3dddafc88dee7246dad19f820087",
     "source/prepare_extended_figures.py": "9aa28fd14da84ebab90cc7e87276837e6ed4513f0f6b2438e5eb66df2877960c"
   },
-  "scope": "Four-cell and extended figure re-rendering. Source dataset RGB images are supplied separately."
+  "scope": "Rendering from frozen audit results. Source dataset RGB images are supplied separately."
 }

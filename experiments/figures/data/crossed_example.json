@@ -1,0 +1,11 @@
+{
+  "dataset": "CUB",
+  "concept": "has_throat_color::yellow",
+  "recipient_image_id": 9489,
+  "query_index": 37,
+  "query_index_in_unscreened_archive": 38,
+  "selection": "The only original-cohort query with strictly positive own-minus-donor and own-image head contrasts and strictly negative crossed excess.",
+  "source_paths": ["162.Canada_Warbler/Canada_Warbler_0020_162354.jpg"],
+  "crop_boxes_xyxy": [[179, 137, 437, 328]],
+  "resized_rgb_sha256": ["f343613cbb15adb470df25556c4d8eb37f0d76df7fe075930196313bca415447"]
+}

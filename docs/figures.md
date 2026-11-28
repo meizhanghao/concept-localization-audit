@@ -8,10 +8,16 @@ and model maps are not produced by a generative image model.
 | Audit overview | Pillow and Matplotlib | Combines the audit workflow with the four recorded maps and hits for one CUB query. |
 | Scoring geometry | Pillow and Matplotlib | Shows the annotations, acceptance regions and scored peaks for the CUB and FunnyBirds examples. |
 | Diagnostic plots | Matplotlib | Plots spatial agreement, image-pairing gains and conditional reference intervals from archived audit results. |
-| Four-cell examples | Pillow and Matplotlib, with cached PyTorch maps | Shows own/donor × trained/random hits for one CUB query and one FunnyBirds query. |
+| Crossed-audit example | Pillow and Matplotlib | Shows four hit rates for a CUB query and the paired intervals for the original 1,018-query Loc-CBM cohort. |
 | Eligibility and calibrated ranges | Pillow and Matplotlib | Illustrates a co-present pair and visualizes the fixed-recipient bridge and the four calibrated policy ranges. |
 
-## Replot the four-cell examples
+## Replot the crossed-audit figure
+
+Run the [crossed example command](../experiments/figures/README.md#crossed-audit-example-and-original-cohort)
+with a separate CUB installation. The same cached peaks and donor schedules
+give the four hit rates for the selected query and the original cohort results.
+
+## Replot the source examples for the overview and geometry figures
 
 The [figure bundle](../experiments/figures/) includes frozen model maps, scored
 peaks, acceptance regions, original image identifiers, pixel checksums and the

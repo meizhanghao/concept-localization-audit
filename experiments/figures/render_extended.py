@@ -135,7 +135,7 @@ def draw_framework(rgb, case, out_dir, preview_dir):
     fig.text(.474, .537, "Mean gain", weight="bold", ha="center")
     for row, (y, label, color, gain) in enumerate((
         (.296, "Trained", BLUE, r"$G$"),
-        (.040, "Random", RUST, r"$G_{\rm rand}$"),
+        (.040, "Random", RUST, r"$G_{\mathrm{R}}$"),
     )):
         center = y + .105
         fig.text(.107, center, label, ha="right", va="center", weight="bold", color=color)
@@ -165,7 +165,7 @@ def draw_framework(rgb, case, out_dir, preview_dir):
     fig.add_artist(PathPatch(gain_brace, transform=fig.transFigure, facecolor="none",
                              edgecolor=GUIDE, linewidth=.95, capstyle="round"))
     connect(.540, .273, .559, .273, arrow=True)
-    box(.568, .072, .079, .402, "Crossed excess\n" + r"$\Delta G=G-G_{\rm rand}$",
+    box(.568, .072, .079, .402, "Crossed excess\n" + r"$\Delta G=G-G_{\mathrm{R}}$",
         rotation=90)
 
     panel(fig, .704, .616, "(c) Vary the donor pairing")

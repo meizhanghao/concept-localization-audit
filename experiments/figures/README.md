@@ -1,6 +1,6 @@
 # Manuscript figures from cached audit inputs
 
-Replot the manuscript's illustrative CUB and FunnyBirds cases using frozen
+Replot the CUB and FunnyBirds examples used in the overview and geometry figures using frozen
 model-derived maps and the original dataset images. No generative image model,
 inpainting, object removal or manual movement of peaks is involved.
 
@@ -13,7 +13,7 @@ uses Matplotlib 3.10.9. Obtain the datasets separately under their own terms;
 the numerical map file contains no source RGB images. Source-pixel hashes
 verify the declared crop/resize operations before rendering.
 
-Each row has six columns: recipient, donor source, trained/own, trained/donor,
+The original four-map display has six columns per row: recipient, donor source, trained/own, trained/donor,
 random/own and random/donor. All four overlays use the recipient RGB image.
 Donor maps retain their source coordinate frame; they are not aligned to the
 recipient's keypoints or recomputed on the recipient.
@@ -44,6 +44,23 @@ relative imports require the author's full research environment. The portable
 `render.py` command instead verifies frozen maps and user-provided RGB images.
 Full model map generation uses the research generator.
 
+## Crossed-audit example and original cohort
+
+From the public repository root, run:
+
+```bash
+python -m experiments.figures.render_crossed_example --cub-root /path/to/CUB_200_2011 --out-dir results/manuscript_figures
+```
+
+The command renders the recipient photo, its scoring window and six cached
+own-image peaks. It uses all 200 fixed donor schedules and five random heads
+to compute hit counts for the four cells. The display selects the sole original
+Loc-CBM query with both separate contrasts positive and crossed excess
+negative. The cohort panel uses all 1,018 queries and the archived bootstrap
+draws. The exported verification JSON records the selected query, counts and
+cohort intervals. Only the image ID, crop and pixel checksum are bundled for
+this example. The renderer reads the photo from a separate CUB installation.
+
 ## Audit overview, scoring geometry, eligible concepts and donor ranges
 
 From the public repository root, render the four additional PDFs with
@@ -58,7 +75,7 @@ Pass `--preview-dir results/manuscript_figures/previews` to export PNG previews.
 | Output | Inputs |
 | --- | --- |
 | `fig_framework.pdf` | The audit workflow and the four cached maps and hits for the same CUB query. The pairing-bound boxes summarize the procedure. |
-| `geometry_scoring_examples.pdf` | The two recipients from the four-cell figure, each with its cached annotation, scoring window and trained/random own-image peaks |
+| `geometry_scoring_examples.pdf` | The original CUB and FunnyBirds recipients with cached annotations, windows and trained/random own-image peaks |
 | `concept_eligibility_examples.pdf` | CUB image 28, its two projected Loc-CBM bill-attribute maps and the existing fixed-recipient donor-eligibility comparison |
 | `donor_calibration_ranges.pdf` | The four attainable ranges from the common-support calibration analysis on 6,522 queries |
 

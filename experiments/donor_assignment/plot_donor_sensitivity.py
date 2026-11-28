@@ -277,7 +277,7 @@ def render_diagnostics(details, influence, output, *, include_species):
             lower, upper = example["sensitive_lower_then_upper_donors"]
             axis.scatter(lower, row, marker="o", s=36, facecolors="none", edgecolors=gold, linewidth=1.15)
             axis.scatter(upper, row, marker="x", s=24, c="#ad3b27", linewidth=1.0)
-    figure.text(.5, y_at(.621), r"Baseline $(S,G,G_{\rm rand},\Delta G)=(1,2/3,0,2/3)$ in both cases",
+    figure.text(.5, y_at(.621), r"Baseline $(S,G,G_{\mathrm{R}},\Delta G)=(1,2/3,0,2/3)$ in both cases",
                 color=muted, ha="center")
 
     contributions = sorted(influence["rows"], key=lambda row: row["share_of_total_drop"], reverse=True)
