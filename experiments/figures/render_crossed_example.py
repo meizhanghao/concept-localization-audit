@@ -49,8 +49,11 @@ def compute(data_root, example):
     hit_counts = np.array([[trained_own[query], donor[0, query]],
                            [random_own[query], random_donor[query]]])
     totals = np.array([[1, donors], [random_heads, random_heads * donors]])
+    query_peaks, query_points = peaks[:, query], points[query]
     record = dict(
         query_index=query, image_id=example["recipient_image_id"],
+        keypoints_xy=query_points.tolist(), peaks_xy=query_peaks.tolist(),
+        cohort_case=case["name"],
         cohort_queries=peaks.shape[1], cohort_photos=len(np.unique(arrays["image"])),
         both_positive_queries=int(both_positive.sum()), negative_excess_queries=len(candidates),
         hit_counts=hit_counts.tolist(), totals=totals.tolist(),
@@ -60,8 +63,8 @@ def compute(data_root, example):
         cohort=cohort,
     )
     y, x = np.mgrid[:224, :224]
-    window = keypoint_hit(np.stack((x, y), axis=-1), points[query])
-    return record, peaks[:, query], window
+    window = keypoint_hit(np.stack((x, y), axis=-1), query_points)
+    return record, query_peaks, window
 
 
 def draw(record, rgb, peaks, window, output):
@@ -76,20 +79,24 @@ def draw(record, rgb, peaks, window, output):
              weight="bold", va="top", fontsize=8.2)
     photo = fig.add_axes((.015, .452, .263, .446))
     photo.imshow(rgb)
-    photo.contour(window, [.5], colors=[CYAN], linewidths=.9)
+    photo.set_autoscale_on(False)
+    # Include the contour where accepted pixels reach the crop boundary.
+    photo.contour(np.arange(-1, window.shape[1] + 1),
+                  np.arange(-1, window.shape[0] + 1),
+                  np.pad(window, 1), [.5], colors=[CYAN], linewidths=.9)
     photo.set_axis_off()
 
-    markers = [(peaks[1:], "o", "#ffd369", "Random peaks"),
-               (peaks[:1], "x", "#e7f5ff", "Trained peak")]
+    markers = [(peaks[1:], "o", RUST, "Random peaks"),
+               (peaks[:1], "x", BLUE, "Trained peak")]
     for points, symbol, color, _ in markers:
         line, = photo.plot(points[:, 0], points[:, 1], marker=symbol, ls="none",
                            markerfacecolor="none", color=color, markersize=4.1,
                            markeredgewidth=1.1)
-        line.set_path_effects([withStroke(linewidth=2.1, foreground=INK)])
+        line.set_path_effects([withStroke(linewidth=2.4, foreground="white")])
     photo.legend(handles=[
         Line2D([], [], marker=symbol, ls="none", markerfacecolor="none",
-               markeredgecolor=BLUE if symbol == "x" else RUST, markersize=4, label=label)
-        for _, symbol, _, label in reversed(markers)],
+               markeredgecolor=color, markersize=4, label=label)
+        for _, symbol, color, label in reversed(markers)],
         loc="upper center", bbox_to_anchor=(.5, .01), fontsize=6.4,
         frameon=False, ncol=2, handletextpad=.15, columnspacing=.55)
 
@@ -112,22 +119,28 @@ def draw(record, rgb, peaks, window, output):
         cell.get_text().set_weight("bold" if row == 0 else "normal")
     fig.text(.33, .548, f"Pairing gain {record['G']:+.3f}    "
                         f"Own head contrast {record['H_own']:+.3f}", fontsize=7.3)
-    fig.text(.33, .490, f"Crossed excess {record['delta_G']:+.3f}".replace("-", "\u2212"),
+    fig.text(.33, .490, f"Random-head gain {record['G_reference']:+.3f}", fontsize=7.3)
+    fig.text(.665, .490, f"Crossed excess {record['delta_G']:+.3f}".replace("-", "\u2212"),
              color=RUST, weight="bold", fontsize=7.7)
 
     fig.text(.014, .354, f"(b) Original Loc-CBM cohort ({record['cohort_queries']:,} queries)",
              weight="bold", va="top", fontsize=8.2)
-    axis = fig.add_axes((.324, .105, .642, .203))
-    axis.axvline(0, color="#7b8793", lw=.75, ls="--")
+    axis = fig.add_axes((.294, .105, .445, .203))
+    axis.axvline(0, color="#687583", lw=.8, ls="--")
+    fig.text(.763, .319, "Estimate [95% CI]", weight="bold", fontsize=7.2)
     cohort = record["cohort"]
     for y, (point_key, interval_key, color) in enumerate([
         ("delta_G", "image_head_ci95", RUST),
         ("head_gap_own", "head_gap_own_ci95", BLUE),
         ("G", "G_ci95", BLUE),
     ]):
+        estimate = cohort[point_key]
         low, high = cohort[interval_key]
         axis.hlines(y, low, high, color=color, lw=1.35)
-        axis.plot(cohort[point_key], y, "o", ms=4.0, color=color)
+        axis.plot(estimate, y, "o", ms=4.0, color=color)
+        values = f"{estimate:.3f} [{low:.3f}, {high:.3f}]".replace("-", "\u2212")
+        axis.text(1.054, y, values, transform=axis.get_yaxis_transform(),
+                  va="center", fontsize=7.2, color=color)
     axis.set(ylim=(-.46, 2.48), xlim=(-.025, .183), xticks=[0, .05, .10, .15])
     axis.set_yticks([0, 1, 2], [r"Crossed excess $\Delta G$", r"Own head contrast $H_{\mathrm{o}}$",
                                r"Pairing gain $G$"])
