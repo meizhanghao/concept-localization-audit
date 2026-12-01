@@ -1,0 +1,553 @@
+{
+  "scope": "Exploratory on both existing FunnyBirds cohorts and frozen checkpoints.",
+  "eligibility": "The queried part is visible and outranks the fixed within-part foil on the original render.",
+  "event": "Deleting the queried part reverses this preference. Every single deletion of a different part preserves it.",
+  "statistic": "AUC over event/non-event pairs matched by part and own-image hit. Compare G and deltaG on the same pairs. The pointwise image bootstrap holds heads and donors fixed.",
+  "cohorts": {
+    "original200": {
+      "resnet18_seed0": {
+        "eligible_queries": 965,
+        "selective_flips": 69,
+        "parts": {
+          "beak": {
+            "eligible": 197,
+            "selective_flips": 14
+          },
+          "eye": {
+            "eligible": 198,
+            "selective_flips": 10
+          },
+          "foot": {
+            "eligible": 199,
+            "selective_flips": 18
+          },
+          "tail": {
+            "eligible": 171,
+            "selective_flips": 6
+          },
+          "wing": {
+            "eligible": 200,
+            "selective_flips": 21
+          }
+        },
+        "methods": {
+          "cam": {
+            "hit": 827,
+            "selective_flips_among_hits": 64,
+            "auc_G": {
+              "estimate": 0.5082930527912046,
+              "ci95": [
+                0.4441808329515256,
+                0.5760653596632488
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG": {
+              "estimate": 0.4881053928537579,
+              "ci95": [
+                0.40630994359137573,
+                0.5708010104895557
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG_minus_G": {
+              "estimate": -0.0201876599374467,
+              "ci95": [
+                -0.10893340225565099,
+                0.07107634182819046
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            }
+          },
+          "gradient": {
+            "hit": 727,
+            "selective_flips_among_hits": 60,
+            "auc_G": {
+              "estimate": 0.5593739556644759,
+              "ci95": [
+                0.493333861224625,
+                0.6237424167418586
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG": {
+              "estimate": 0.5565890609334967,
+              "ci95": [
+                0.4828909975090821,
+                0.626793803087134
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG_minus_G": {
+              "estimate": -0.002784894730979204,
+              "ci95": [
+                -0.08462673712014203,
+                0.07771609225186243
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            }
+          }
+        }
+      },
+      "resnet18_seed1": {
+        "eligible_queries": 966,
+        "selective_flips": 75,
+        "parts": {
+          "beak": {
+            "eligible": 196,
+            "selective_flips": 16
+          },
+          "eye": {
+            "eligible": 198,
+            "selective_flips": 13
+          },
+          "foot": {
+            "eligible": 200,
+            "selective_flips": 17
+          },
+          "tail": {
+            "eligible": 172,
+            "selective_flips": 5
+          },
+          "wing": {
+            "eligible": 200,
+            "selective_flips": 24
+          }
+        },
+        "methods": {
+          "cam": {
+            "hit": 838,
+            "selective_flips_among_hits": 73,
+            "auc_G": {
+              "estimate": 0.5930422100205902,
+              "ci95": [
+                0.5317744534127256,
+                0.6556860987867765
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG": {
+              "estimate": 0.5153997940974605,
+              "ci95": [
+                0.44504496008351596,
+                0.5897829718197821
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG_minus_G": {
+              "estimate": -0.0776424159231297,
+              "ci95": [
+                -0.14760096901344952,
+                -0.014150734210307438
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            }
+          },
+          "gradient": {
+            "hit": 771,
+            "selective_flips_among_hits": 69,
+            "auc_G": {
+              "estimate": 0.5174412986762006,
+              "ci95": [
+                0.44337649095009046,
+                0.5864703750415196
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG": {
+              "estimate": 0.5181660063774278,
+              "ci95": [
+                0.4427733247361696,
+                0.5958393167474264
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG_minus_G": {
+              "estimate": 0.000724707701227234,
+              "ci95": [
+                -0.08644834445034784,
+                0.08993345680434421
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            }
+          }
+        }
+      },
+      "resnet50_seed2": {
+        "eligible_queries": 966,
+        "selective_flips": 81,
+        "parts": {
+          "beak": {
+            "eligible": 197,
+            "selective_flips": 14
+          },
+          "eye": {
+            "eligible": 197,
+            "selective_flips": 15
+          },
+          "foot": {
+            "eligible": 200,
+            "selective_flips": 26
+          },
+          "tail": {
+            "eligible": 172,
+            "selective_flips": 8
+          },
+          "wing": {
+            "eligible": 200,
+            "selective_flips": 18
+          }
+        },
+        "methods": {
+          "cam": {
+            "hit": 810,
+            "selective_flips_among_hits": 75,
+            "auc_G": {
+              "estimate": 0.5323680444481859,
+              "ci95": [
+                0.47854490327027327,
+                0.5858441931517132
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG": {
+              "estimate": 0.5178045290007577,
+              "ci95": [
+                0.45109877047482894,
+                0.5844684728305275
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG_minus_G": {
+              "estimate": -0.014563515447428177,
+              "ci95": [
+                -0.08538097152911522,
+                0.06031786813517868
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            }
+          },
+          "gradient": {
+            "hit": 763,
+            "selective_flips_among_hits": 66,
+            "auc_G": {
+              "estimate": 0.49544544544544544,
+              "ci95": [
+                0.4195258119993362,
+                0.570458972153308
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG": {
+              "estimate": 0.5214214214214214,
+              "ci95": [
+                0.44912767855872715,
+                0.5930400210028898
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG_minus_G": {
+              "estimate": 0.025975975975976007,
+              "ci95": [
+                -0.0654717788067802,
+                0.11902125004990982
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            }
+          }
+        }
+      }
+    },
+    "complement300": {
+      "resnet18_seed0": {
+        "eligible_queries": 1434,
+        "selective_flips": 103,
+        "parts": {
+          "beak": {
+            "eligible": 295,
+            "selective_flips": 29
+          },
+          "eye": {
+            "eligible": 295,
+            "selective_flips": 13
+          },
+          "foot": {
+            "eligible": 300,
+            "selective_flips": 30
+          },
+          "tail": {
+            "eligible": 244,
+            "selective_flips": 11
+          },
+          "wing": {
+            "eligible": 300,
+            "selective_flips": 20
+          }
+        },
+        "methods": {
+          "cam": {
+            "hit": 1225,
+            "selective_flips_among_hits": 93,
+            "auc_G": {
+              "estimate": 0.5102822669426219,
+              "ci95": [
+                0.45617327195376434,
+                0.5644701371096289
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG": {
+              "estimate": 0.4335725923642609,
+              "ci95": [
+                0.37995710780265063,
+                0.48788236061252965
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG_minus_G": {
+              "estimate": -0.07670967457836103,
+              "ci95": [
+                -0.13988729125175836,
+                -0.01811111557160433
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            }
+          },
+          "gradient": {
+            "hit": 1100,
+            "selective_flips_among_hits": 82,
+            "auc_G": {
+              "estimate": 0.5405101877105728,
+              "ci95": [
+                0.4822064840700526,
+                0.5968502256599396
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG": {
+              "estimate": 0.48545376758115405,
+              "ci95": [
+                0.4223667569030106,
+                0.5501996080508852
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG_minus_G": {
+              "estimate": -0.05505642012941875,
+              "ci95": [
+                -0.1362302259701953,
+                0.027715400529353597
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            }
+          }
+        }
+      },
+      "resnet18_seed1": {
+        "eligible_queries": 1431,
+        "selective_flips": 111,
+        "parts": {
+          "beak": {
+            "eligible": 295,
+            "selective_flips": 29
+          },
+          "eye": {
+            "eligible": 296,
+            "selective_flips": 23
+          },
+          "foot": {
+            "eligible": 297,
+            "selective_flips": 21
+          },
+          "tail": {
+            "eligible": 243,
+            "selective_flips": 9
+          },
+          "wing": {
+            "eligible": 300,
+            "selective_flips": 29
+          }
+        },
+        "methods": {
+          "cam": {
+            "hit": 1240,
+            "selective_flips_among_hits": 104,
+            "auc_G": {
+              "estimate": 0.5890190157512446,
+              "ci95": [
+                0.5382188803340522,
+                0.6421035733086664
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG": {
+              "estimate": 0.5432139067983351,
+              "ci95": [
+                0.48515181777740096,
+                0.6039814356541358
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG_minus_G": {
+              "estimate": -0.04580510895290946,
+              "ci95": [
+                -0.10405902111188052,
+                0.012865434303880872
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            }
+          },
+          "gradient": {
+            "hit": 1121,
+            "selective_flips_among_hits": 93,
+            "auc_G": {
+              "estimate": 0.4868015414258189,
+              "ci95": [
+                0.42984191822747025,
+                0.5462181194798239
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG": {
+              "estimate": 0.5237957610789981,
+              "ci95": [
+                0.46019371589701075,
+                0.5891623716012391
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG_minus_G": {
+              "estimate": 0.03699421965317917,
+              "ci95": [
+                -0.043901860788383804,
+                0.11914665523580957
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            }
+          }
+        }
+      },
+      "resnet50_seed2": {
+        "eligible_queries": 1435,
+        "selective_flips": 121,
+        "parts": {
+          "beak": {
+            "eligible": 296,
+            "selective_flips": 32
+          },
+          "eye": {
+            "eligible": 296,
+            "selective_flips": 20
+          },
+          "foot": {
+            "eligible": 300,
+            "selective_flips": 31
+          },
+          "tail": {
+            "eligible": 243,
+            "selective_flips": 12
+          },
+          "wing": {
+            "eligible": 300,
+            "selective_flips": 26
+          }
+        },
+        "methods": {
+          "cam": {
+            "hit": 1224,
+            "selective_flips_among_hits": 109,
+            "auc_G": {
+              "estimate": 0.5472954764196343,
+              "ci95": [
+                0.4964482588549308,
+                0.5997468384571092
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG": {
+              "estimate": 0.5163233878729547,
+              "ci95": [
+                0.458094012824184,
+                0.575821557990765
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG_minus_G": {
+              "estimate": -0.030972088546679544,
+              "ci95": [
+                -0.0934139066303884,
+                0.02595387559420508
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            }
+          },
+          "gradient": {
+            "hit": 1157,
+            "selective_flips_among_hits": 98,
+            "auc_G": {
+              "estimate": 0.45128516846127126,
+              "ci95": [
+                0.39554529121482823,
+                0.5068234233055702
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG": {
+              "estimate": 0.5133944077804793,
+              "ci95": [
+                0.4512310849491139,
+                0.5702663287552526
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            },
+            "auc_deltaG_minus_G": {
+              "estimate": 0.06210923931920803,
+              "ci95": [
+                -0.013629765333128381,
+                0.13649652174247065
+              ],
+              "valid_bootstrap_fraction": 1.0,
+              "interval_scope": "Image-cluster percentile interval, fixed heads/donors."
+            }
+          }
+        }
+      }
+    }
+  },
+  "inputs_sha256": "9d90eba779504b61327ebc14957e550a2361fe2bf140cc0063849e31ea550bed"
+}

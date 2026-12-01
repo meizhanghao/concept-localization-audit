@@ -6,11 +6,17 @@
   "images": 800,
   "attributes": 40,
   "uniform_excess": 0.04067170573793603,
+  "own_head_gap": 0.0663632563990779,
+  "uniform_donor_head_gap": 0.025691550661141878,
   "classes": {
     "all_species_group_mean": {
       "range": [
         -0.6039462055392876,
         0.5253237311103732
+      ],
+      "donor_head_gap_range": [
+        -0.4589604747112953,
+        0.6703094619383655
       ],
       "zero_reachability": {
         "status": "zero_reachable",
@@ -22,6 +28,10 @@
         -0.5595822256064673,
         0.49388602265556536
       ],
+      "donor_head_gap_range": [
+        -0.42752276625648744,
+        0.6259454820055452
+      ],
       "zero_reachability": {
         "status": "zero_reachable",
         "fraction": 0.06775749997479004
@@ -32,6 +42,10 @@
         -0.03483196084722449,
         0.11532391214236108
       ],
+      "donor_head_gap_range": [
+        -0.04896065574328318,
+        0.1011952172463024
+      ],
       "zero_reachability": {
         "status": "zero_reachable",
         "fraction": 0.5386719291580687
@@ -41,6 +55,10 @@
       "range": [
         0.007972699664260095,
         0.07314468016754881
+      ],
+      "donor_head_gap_range": [
+        -0.006781423768470907,
+        0.058390556734817814
       ],
       "zero_reachability": {
         "status": "sign_preserved_over_entire_family",

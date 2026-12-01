@@ -120,7 +120,7 @@ def run(data, keypoint_hit):
     classes = {f"{species_rule}_{calibration}": []
                for species_rule in ("all_species", "same_species")
                for calibration in ("group_mean", "per_query")}
-    baselines = []
+    baselines, own_gaps = [], []
     support = []
     exact_blocks = 0
     max_residual = 0.0
@@ -145,6 +145,7 @@ def run(data, keypoint_hit):
         norm = heads * n
         baseline = float((own - uniform) / norm)
         baselines.append(baseline)
+        own_gaps.append(own / norm)
         for rule, allowed in (("all_species", nonself), ("same_species", same)):
             coarse = group_mean_donor_totals(cost, annotation, allowed, target_total)
             strict, residual = query_calibrated_donor_totals(cost, annotation, allowed, target)
@@ -169,11 +170,16 @@ def run(data, keypoint_hit):
         if index % 10 == 0 or index == len(groups):
             print(f"Checked {index}/{len(groups)} attributes.", flush=True)
     d0 = float(np.mean(baselines))
+    own_gap = float(np.mean(own_gaps))
     comparisons = {}
     for name, group_bounds in classes.items():
         lower, upper = np.mean(group_bounds, axis=0).tolist()
         radius = sign_radius(d0, lower, upper)
-        comparisons[name] = {"range": [lower, upper], "zero_reachability": radius}
+        comparisons[name] = {
+            "range": [lower, upper],
+            "donor_head_gap_range": [own_gap - upper, own_gap - lower],
+            "zero_reachability": radius,
+        }
     for level in ("group_mean", "per_query"):
         broad_low, broad_high = comparisons[f"all_species_{level}"]["range"]
         near_low, near_high = comparisons[f"same_species_{level}"]["range"]
@@ -187,6 +193,8 @@ def run(data, keypoint_hit):
         "images": int(np.unique(image[support]).size),
         "attributes": len(groups),
         "uniform_excess": d0,
+        "own_head_gap": own_gap,
+        "uniform_donor_head_gap": own_gap - d0,
         "classes": comparisons,
         "checks": {
             "exact_species_blocks": exact_blocks,

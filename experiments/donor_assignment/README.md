@@ -64,12 +64,16 @@ common-support sensitivity table from verified inputs. All four classes use
 6,522 Loc-CBM queries with a same-species donor, the same head bank, and the
 uniform same-species baseline `d0 = .0407`.
 
-| Donors | Calibration | Attainable `ΔG` | Mixture share at zero |
-|---|---|---:|---:|
-| All species | Attribute mean | [−.6039, .5253] | 6.3% |
-| All species | Per query | [−.5596, .4939] | 6.8% |
-| Same species | Attribute mean | [−.0348, .1153] | 53.9% |
-| Same species | Per query | [.0080, .0731] | Unreachable |
+The trained head leads the reference by `H_o = .0664` on own maps.
+Uniform same-species pairing gives a donor-map lead of `H_d = .0257`.
+For each policy class, the donor contrast follows from `H_d = H_o - ΔG`.
+
+| Donors | Calibration | Attainable `ΔG` | Attainable `H_d` | Mixture share at zero |
+|---|---|---:|---:|---:|
+| All species | Attribute mean | [−.6039, .5253] | [−.4590, .6703] | 6.3% |
+| All species | Per query | [−.5596, .4939] | [−.4275, .6259] | 6.8% |
+| Same species | Attribute mean | [−.0348, .1153] | [−.0490, .1012] | 53.9% |
+| Same species | Per query | [.0080, .0731] | [−.0068, .0584] | Unreachable |
 
 The command needs no preceding audit outputs. It writes
 `results/donor_assignment/query_calibration.json`. The archived output

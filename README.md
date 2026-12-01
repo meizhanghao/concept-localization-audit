@@ -137,6 +137,18 @@ Scores tie in 64.1% (54.4% both miss and 9.7% both hit). Target and foil maps
 are each the only hit in 18.2% and 17.7% of comparisons, respectively. The
 rates describe the shared scoring window on this cohort.
 
+### Selective concept preference reversals
+
+    python -B experiments/renderer_validity/head_preference_check.py experiments/renderer_validity/data/inputs.npz --out results/part_preference.json
+
+The check starts with visible FunnyBirds queries whose annotated concept
+outranks its foil. It counts cases where deleting the queried part reverses
+this preference while each of the four other part deletions preserves it.
+The AUC compares queries with the same part and peak-hit status. The
+[expected results](experiments/renderer_validity/data/part_preference_expected.json)
+include both archived cohorts, three checkpoints, and paired image intervals
+with reference heads and donors fixed.
+
 ## Window sensitivity
 
 The exploratory native CUB window sweep uses the same released peaks,
