@@ -1,0 +1,7 @@
+{
+  "experiments/donor_assignment/data/region_scores.npz": "5823de90b604abf1521f21f8e19c18541339c1cb744f6108d5df33b42d362fec",
+  "data/core_audit/data/new_CUB_context.npz": "dd1e53e7f591eef4760f291011bcd990c14207f1417be5a1ca8fe822162d7c24",
+  "data/core_audit/data/new_CUB_native_LocCBM.npz": "f1f47975052afcd5b6a21bf85a5a15029834f622e5f88f20f36dfa60d97282d3",
+  "data/core_audit/data/new_CUB_released_CEM.npz": "590dcb59664257c7264019b407c384fb61f41cecdfa96723e9afa8fc564a38d2",
+  "data/extensions/donor_species.npz": "6488318a4d5dd7a9b4d76379a576184dcfe9ff738b555dab1564f78a39436305"
+}

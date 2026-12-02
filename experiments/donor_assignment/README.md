@@ -104,3 +104,28 @@ and score totals. Independent exhaustive small-stratum linear programs
 check the solver. A six-query example in the output gives identical
 uniform scores and annotation-point gain for two hit matrices with
 different calibrated ranges.
+
+## CUB region-score comparison
+
+The Concept Location Metric (CLM) comparison uses the high-response region
+from [Aysel et al.](https://arxiv.org/html/2501.19271v1#S3.SS4). Within each
+checkpoint, peak-window and CLM scoring share recipient queries, heatmaps,
+reference heads and donor constraints. The primary same-species comparison
+uses the same supported queries at both calibration levels.
+
+From the repository root, run with NumPy and SciPy. Rendering the figure also
+requires Matplotlib.
+
+```bash
+python -B -m experiments.donor_assignment.reproduce_region_scores
+python -B -m experiments.donor_assignment.plot_region_score_comparison --input results/region_comparison.json --output results/region_score_comparison.pdf
+```
+
+The first command checks SHA-256 hashes and reproduces the fixed-schedule
+estimates, bootstrap intervals and attainable policy ranges. It reads scores
+and recipient-selection masks from `data/region_scores.npz` within this
+directory, together with the shared CUB peak and annotation caches. The
+archive contains quantized pairwise CLM hits and no raw CUB images. The
+analysis is a frozen-input numerical reproduction. `region_pixel_scoring.py`
+provides the PyTorch scoring rule for regenerated maps, including the
+expected hit when a tie straddles the top-region cutoff.

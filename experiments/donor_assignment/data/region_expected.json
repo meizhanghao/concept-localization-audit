@@ -1,0 +1,302 @@
+{
+  "loc": {
+    "matching_localization_checks": {
+      "peak": {
+        "sampled": {
+          "own_only_location": 0.3186875,
+          "own_only_location_ci95": [
+            0.30285312499999995,
+            0.3345223958333333
+          ],
+          "pairing_gain": 0.134720625,
+          "pairing_gain_ci95": [
+            0.11930333333333332,
+            0.15046895312500003
+          ],
+          "own_head_gap": 0.04569999999999996,
+          "own_head_gap_ci95": [
+            0.025039791666666682,
+            0.06803395833333334
+          ],
+          "crossed_excess": 0.027599125000000016,
+          "crossed_excess_ci95": [
+            0.009061396875000002,
+            0.047092580729166666
+          ]
+        },
+        "eligible_query_count": 3920,
+        "images": 800,
+        "uniform_excess": 0.027384493450809184,
+        "attainable_range": [
+          -0.8962507560075095,
+          0.6576134447684606
+        ],
+        "numerical_bound_error": 4.1615e-05,
+        "zero_mixture": {
+          "status": "zero_reachable",
+          "fraction": 0.029648601508949858
+        },
+        "common_support": {
+          "uniform_same_species_excess": 0.050110551357402756,
+          "eligible_query_count": 2959,
+          "images": 794,
+          "ranges": {
+            "all_species_attribute_mean": {
+              "attainable_range": [
+                -0.8670074198698573,
+                0.7055461284634761
+              ],
+              "zero_mixture": {
+                "status": "zero_reachable",
+                "fraction": 0.05463915540805105
+              }
+            },
+            "same_species_attribute_mean": {
+              "attainable_range": [
+                -0.06673487820319059,
+                0.16176992846347601
+              ],
+              "zero_mixture": {
+                "status": "zero_reachable",
+                "fraction": 0.4288618865611391
+              }
+            },
+            "same_species_per_query": {
+              "attainable_range": [
+                -0.00010940320319059553,
+                0.09950846346347608
+              ],
+              "zero_mixture": {
+                "status": "zero_reachable",
+                "fraction": 0.9978215192716156
+              }
+            }
+          }
+        }
+      },
+      "CLM": {
+        "sampled": {
+          "own_only_location": 0.21995213749999998,
+          "own_only_location_ci95": [
+            0.20640707843749992,
+            0.23347760364583328
+          ],
+          "pairing_gain": 0.10720853335416666,
+          "pairing_gain_ci95": [
+            0.09373327003645834,
+            0.12055379484010417
+          ],
+          "own_head_gap": 0.040423799999999954,
+          "own_head_gap_ci95": [
+            0.023125569520833365,
+            0.05865245395833335
+          ],
+          "crossed_excess": 0.02444634163333334,
+          "crossed_excess_ci95": [
+            0.008404808951145851,
+            0.04121056297375004
+          ]
+        },
+        "eligible_query_count": 3920,
+        "images": 800,
+        "uniform_excess": 0.024297069760731198,
+        "attainable_range": [
+          -0.9480780507759698,
+          0.6109562053566958
+        ],
+        "numerical_bound_error": 0.000241615,
+        "zero_mixture": {
+          "status": "zero_reachable",
+          "fraction": 0.02498734207362326
+        },
+        "common_support": {
+          "uniform_same_species_excess": 0.045237515043380916,
+          "eligible_query_count": 2959,
+          "images": 794,
+          "ranges": {
+            "all_species_attribute_mean": {
+              "attainable_range": [
+                -0.9112736311586901,
+                0.6426838955079763
+              ],
+              "zero_mixture": {
+                "status": "zero_reachable",
+                "fraction": 0.04729428948423787
+              }
+            },
+            "same_species_attribute_mean": {
+              "attainable_range": [
+                -0.046892481158690186,
+                0.13311755717464308
+              ],
+              "zero_mixture": {
+                "status": "zero_reachable",
+                "fraction": 0.4910183100861125
+              }
+            },
+            "same_species_per_query": {
+              "attainable_range": [
+                0.006380405507976488,
+                0.08413991884130982
+              ],
+              "zero_mixture": {
+                "status": "sign_preserved_over_entire_family",
+                "fraction": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "cem": {
+    "matching_localization_checks": {
+      "peak": {
+        "sampled": {
+          "own_only_location": 0.2954583333333333,
+          "own_only_location_ci95": [
+            0.2795822916666666,
+            0.31231249999999994
+          ],
+          "pairing_gain": 0.13221614583333333,
+          "pairing_gain_ci95": [
+            0.1169039114583333,
+            0.1488006640625
+          ],
+          "own_head_gap": 0.07334166666666664,
+          "own_head_gap_ci95": [
+            -0.0046331250000000174,
+            0.14855864583333328
+          ],
+          "crossed_excess": 0.059952895833333325,
+          "crossed_excess_ci95": [
+            0.004086468229166694,
+            0.11407830364583334
+          ]
+        },
+        "eligible_query_count": 3920,
+        "images": 800,
+        "uniform_excess": 0.059447668587711895,
+        "attainable_range": [
+          -0.8148575342438182,
+          0.5995874566666667
+        ],
+        "numerical_bound_error": 4.1615e-05,
+        "zero_mixture": {
+          "status": "zero_reachable",
+          "fraction": 0.06799418371889394
+        },
+        "common_support": {
+          "uniform_same_species_excess": 0.08225777220131048,
+          "eligible_query_count": 3032,
+          "images": 797,
+          "ranges": {
+            "all_species_attribute_mean": {
+              "attainable_range": [
+                -0.7936744546800499,
+                0.6361662619866164
+              ],
+              "zero_mixture": {
+                "status": "zero_reachable",
+                "fraction": 0.09390883184442052
+              }
+            },
+            "same_species_attribute_mean": {
+              "attainable_range": [
+                -0.0159788696800502,
+                0.17382959865328315
+              ],
+              "zero_mixture": {
+                "status": "zero_reachable",
+                "fraction": 0.8373430791807022
+              }
+            },
+            "same_species_per_query": {
+              "attainable_range": [
+                0.04029558698661646,
+                0.12279422698661643
+              ],
+              "zero_mixture": {
+                "status": "sign_preserved_over_entire_family",
+                "fraction": null
+              }
+            }
+          }
+        }
+      },
+      "CLM": {
+        "sampled": {
+          "own_only_location": 0.1752157604166667,
+          "own_only_location_ci95": [
+            0.1625253395833333,
+            0.18815974135416663
+          ],
+          "pairing_gain": 0.07771366526041666,
+          "pairing_gain_ci95": [
+            0.06496350274166666,
+            0.09026141018437496
+          ],
+          "own_head_gap": 0.04557606000000003,
+          "own_head_gap_ci95": [
+            0.006155442093750038,
+            0.08442585946874999
+          ],
+          "crossed_excess": 0.03880609609166666,
+          "crossed_excess_ci95": [
+            0.005627069034843735,
+            0.07204857497156247
+          ]
+        },
+        "eligible_query_count": 3920,
+        "images": 800,
+        "uniform_excess": 0.038800028068237596,
+        "attainable_range": [
+          -0.8163424782176321,
+          0.5122316200000001
+        ],
+        "numerical_bound_error": 0.000241615,
+        "zero_mixture": {
+          "status": "zero_reachable",
+          "fraction": 0.04537258735594527
+        },
+        "common_support": {
+          "uniform_same_species_excess": 0.05483420695664295,
+          "eligible_query_count": 3032,
+          "images": 797,
+          "ranges": {
+            "all_species_attribute_mean": {
+              "attainable_range": [
+                -0.7926440926767042,
+                0.5355176173232956
+              ],
+              "zero_mixture": {
+                "status": "zero_reachable",
+                "fraction": 0.06470278587707368
+              }
+            },
+            "same_species_attribute_mean": {
+              "attainable_range": [
+                -0.024593506010037642,
+                0.1285968073232957
+              ],
+              "zero_mixture": {
+                "status": "zero_reachable",
+                "fraction": 0.6903661821365238
+              }
+            },
+            "same_species_per_query": {
+              "attainable_range": [
+                0.020972923989962346,
+                0.08768121065662902
+              ],
+              "zero_mixture": {
+                "status": "sign_preserved_over_entire_family",
+                "fraction": null
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
